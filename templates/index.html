@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Lost something? Found something?<br>We are here to help.</h1>
+    <p>The easiest way to report and find lost items on campus.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url_for('post_item') }}" class="btn btn-primary">Report Lost Item</a>
+        <a href="{{ url_for('post_item') }}" class="btn btn-secondary">Report Found Item</a>
+        <a href="{{ url_for('search') }}" class="btn btn-outline-primary">Search Items</a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-8 offset-md-2">
+        <form action="{{ url_for('search') }}" method="get" class="d-flex gap-2">
+            <input type="text" name="q" class="form-control" placeholder="Search items by name, place, category...">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="mt-5">
+    <h3 class="mb-4">Recent Submissions</h3>
+    <div class="row">
+        {% for item in recent_items %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if item.image %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}" class="card-img-top"
+                    alt="{{ item.title }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No Image">
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge-{{ item.category|lower }}">{{ item.category }}</span>
+                        <small class="text-muted">{{ item.date_lost_found }}</small>
+                    </div>
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="card-text text-muted"><i class="fas fa-map-marker-alt me-1"></i> {{ item.location }}</p>
+                    <a href="{{ url_for('item_details', item_id=item.id) }}"
+                        class="btn btn-sm btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center">
+            <p class="text-muted">No items reported yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

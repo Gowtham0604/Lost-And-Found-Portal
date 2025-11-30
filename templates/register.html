@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="col-md-5 d-none d-md-block">
+    <div class="text-center">
+      <img src="https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=740"
+        alt="Register Illustration" class="img-fluid">
+      <h4 class="mt-4">Join our community</h4>
+    </div>
+  </div>
+  <div class="col-md-5 offset-md-1">
+    <div class="card shadow-sm">
+      <div class="card-body p-5">
+        <h3 class="text-center mb-4">Create Account</h3>
+        <form method="POST">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary btn-lg">Register</button>
+          </div>
+          <div class="text-center">
+            <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
